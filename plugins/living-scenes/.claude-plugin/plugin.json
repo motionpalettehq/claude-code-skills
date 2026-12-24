@@ -1,0 +1,18 @@
+{
+  "name": "living-scenes",
+  "version": "1.0.0",
+  "description": "Build an animated hero section that feels like a living picture. Five finished scenes, artwork included.",
+  "author": {
+    "name": "Motion Palette",
+    "url": "https://motionsites.tech/"
+  },
+  "homepage": "https://motionsites.tech/skills/living-scenes/",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "hero-section",
+    "landing-page",
+    "animation",
+    "web-design",
+    "illustration"
+  ]
+}

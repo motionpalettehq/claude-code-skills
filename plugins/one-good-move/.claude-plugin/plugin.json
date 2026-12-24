@@ -1,0 +1,18 @@
+{
+  "name": "one-good-move",
+  "version": "1.0.0",
+  "description": "Find and fix the motion habits that make an AI-built page look cheap, and give weight to the one thing that should move.",
+  "author": {
+    "name": "Motion Palette",
+    "url": "https://motionsites.tech/"
+  },
+  "homepage": "https://motionsites.tech/skills/one-good-move/",
+  "license": "MIT",
+  "keywords": [
+    "animation",
+    "motion-design",
+    "css",
+    "web-design",
+    "polish"
+  ]
+}

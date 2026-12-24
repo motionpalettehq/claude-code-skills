@@ -1,0 +1,22 @@
+{
+  "name": "motion-palette",
+  "description": "Free Claude Code skills for websites that move well",
+  "owner": {
+    "name": "Motion Palette",
+    "url": "https://motionsites.tech/"
+  },
+  "plugins": [
+    {
+      "name": "living-scenes",
+      "source": "./plugins/living-scenes",
+      "description": "Build an animated hero section that feels like a living picture. Five finished scenes, artwork included.",
+      "category": "design"
+    },
+    {
+      "name": "one-good-move",
+      "source": "./plugins/one-good-move",
+      "description": "Find and fix the motion habits that make an AI-built page look cheap, and give weight to the one thing that should move.",
+      "category": "design"
+    }
+  ]
+}
