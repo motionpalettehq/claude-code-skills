@@ -1,12 +1,17 @@
 {
   "name": "living-scenes",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Build an animated hero section that feels like a living picture. Five finished scenes, artwork included.",
   "author": {
     "name": "Motion Palette",
     "url": "https://motionsites.tech/"
   },
   "homepage": "https://motionsites.tech/skills/living-scenes/",
+  "repository": "https://github.com/motionpalettehq/claude-code-skills",
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://github.com/motionpalettehq/claude-code-skills#living-scenes",
+  "supportUrl": "https://motionsites.tech/contact/",
+  "privacyPolicyUrl": "https://motionsites.tech/privacy/",
   "license": "SEE LICENSE IN LICENSE",
   "keywords": [
     "hero-section",

@@ -1,12 +1,17 @@
 {
   "name": "one-good-move",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Find and fix the motion habits that make an AI-built page look cheap, and give weight to the one thing that should move.",
   "author": {
     "name": "Motion Palette",
     "url": "https://motionsites.tech/"
   },
   "homepage": "https://motionsites.tech/skills/one-good-move/",
+  "repository": "https://github.com/motionpalettehq/claude-code-skills",
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://github.com/motionpalettehq/claude-code-skills#one-good-move",
+  "supportUrl": "https://motionsites.tech/contact/",
+  "privacyPolicyUrl": "https://motionsites.tech/privacy/",
   "license": "MIT",
   "keywords": [
     "animation",

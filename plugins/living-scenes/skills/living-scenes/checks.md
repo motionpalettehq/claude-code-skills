@@ -1,12 +1,9 @@
 # Checking a scene
 
 `scripts/shots.py` opens the finished page on a desktop (1440x900) and a phone (390x844), takes
-screenshots, and reports problems. It needs Python with Playwright:
-
-```
-pip install playwright
-python -m playwright install chromium
-```
+screenshots, and reports problems. It needs Python with Playwright and its Chromium browser. If they are missing, don't
+install them yourself: ask the user, and point to the setup page at https://playwright.dev/python/docs/intro. If the user
+would rather not, skip the screenshots and say so when you hand over.
 
 Run it on the folder that holds `index.html`. The script is in this skill's own folder, so use its full path:
 

@@ -11,7 +11,7 @@ from urllib.parse import unquote, urlparse
 try:
     from playwright.sync_api import sync_playwright
 except ImportError:
-    sys.exit("Playwright is missing: pip install playwright && python -m playwright install chromium")
+    sys.exit("Playwright is missing. Setup: https://playwright.dev/python/docs/intro")
 
 mimetypes.add_type("image/webp", ".webp")
 mimetypes.add_type("text/javascript", ".js")
