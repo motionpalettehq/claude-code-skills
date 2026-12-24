@@ -21,15 +21,17 @@ All finished. The four versions of each size line up exactly, so never crop or m
 
 - The name, the small line under it, the three sayings, the links, the alt text and the page title. Keep "drag the sun", in the page's language.
 - It suits inns, guest houses, seaside cafés, restaurants, travel and towns. The town is fixed: old wooden Japanese houses on
-  stone steps, with signs that read inn 宿, tea 茶, bath 湯, tide 潮 and slope 坂. The big red curtain at the right reads "inn". Say so when the user runs
+  stone steps, with signs that read inn 宿, tea 茶, bath 湯, tide 潮 and slope 坂. The big red curtain at the right reads "inn" (in the phone pictures the inn sign is at the left). Say so when the user runs
   something else, and never claim that the picture shows their real place.
 - The main action is the pill at the top right, with a label that fits its link ("Book a room"). There is no button on the picture.
 - The sayings may stay as they are for a place to stay. For anything else, write three new ones.
-- Every link needs somewhere to go. Leave out the ones the user can't fill, and say so.
+- Every link needs somewhere to go. Leave out the ones the user can't fill, and say so. The main action stays: if it has no link yet, use a plain placeholder
+  and tell the user first thing that it doesn't work until they send you the address.
 - The clock times are decoration. Don't write opening hours from them.
 
 **The big name.** It was sized for 8 letters. After the font loads, measure it in script.js and scale the font size down until it is at most 78% of the
 screen width on a desktop and 86% on a phone. One line only. It lies over roofs at both sides, so check that it can be read in all three times of day.
+The small line under it falls on the dark sea at dusk on a desktop: give it a soft text-shadow glow in paper white, or in indigo once the text is paper white.
 
 **Sayings.** Two short lines each, at most 14 letters a line in Latin script or 8 in Japanese. On a phone the dial sits beside them.
 
@@ -71,7 +73,7 @@ Each frame, JavaScript builds a clip-path polygon and sets it on the element. ea
   - SVG arc: centre (88, 88), radius 68, a 240° arc from lower-left (−120°) over the top to lower-right (+120°) (M 29.5 121.8 A 68 68 0 1 1 146.5 121.8). A thin line (1px, opacity 0.55) with a thick line on top (2.2px, round caps) showing progress (stroke-dasharray at t ÷ 2 × 100). Dots of radius 3 at the left end, the top and the right end of the arc.
   - Sun: a 42px circle. radial-gradient(circle at 38% 36%, #FFE3A8 0 30%, #FFB35C 62%, #FF8A6B 100%), with a 6px ring of rgba(255,179,92,.28) and a 26px glow of rgba(255,138,107,.75). Build an arm so the sun's centre sits on the arc (68px from the centre) and rotate it by a = −120 + t × 120 degrees. Counter-rotate the sun itself so it always stays upright.
   - At night a moon fades in over the sun: radial-gradient(circle at 62% 40%, transparent 0 44%, #FFF1E0 45%) (a crescent shape), glow 22px rgba(255,241,224,.55). Its opacity is clamp(t − 1.2, 0, 0.8) ÷ 0.8.
-  - Three text buttons (16px, opacity 0.75; the current time is italic at opacity 1), each centred on a point measured from the dial's top left corner (the dial is 150px high, so two of them lie just below it): ["Morning"] at x 16, y 158; ["Dusk"] inside the arc at x 88, y 64; ["Night"] at x 160, y 158. The sun never covers them there. Give each an invisible tap area at least 40px high. On phones the same points × 0.78, with Morning and Night 6px further in. Clicking one goes to that time.
+  - Three text buttons, placed beside the role="slider" element and not inside it, or screen readers miss them (16px, opacity 0.75; the current time is italic at opacity 1), each centred on a point measured from the dial's top left corner (the dial is 150px high, so two of them lie just below it): ["Morning"] at x 16, y 158; ["Dusk"] inside the arc at x 88, y 64; ["Night"] at x 160, y 158. The sun never covers them there. Give each an invisible tap area at least 40px high. On phones the same points × 0.78, with Morning and Night 6px further in. Clicking one goes to that time.
   - 26px below the dial, italic 16px: ["drag the sun"]. It fades out over 0.6s after the first touch.
   - On phones: dial 136x118 (scale the whole SVG evenly; the arc centre is 68px from the left and 69px from the top), arm 54px, sun 34px, text 14px; box at right 10px, bottom 18px, padding 12px 12px 8px, radius 22px.
 - Time t (0 = morning, 1 = dusk, 2 = night): while the dial is pressed and dragged, take the finger's angle (straight up = 0°), clamp it to −120…120°, and t = (angle + 120) ÷ 120. A press on the dial jumps to that time. The angle is measured around the arc centre on the screen (take it from the dial's getBoundingClientRect). Straight down, the angle jumps from 180 to −180, so during a drag ignore a move that changes t by more than 1: dragging through the gap at the bottom stops there, as intended. On release it snaps to the nearest of 0, 1, 2. The arrow keys also move it one step. For screen readers: role="slider", name ["Time of day"], value text Morning / Dusk / Night.
@@ -79,7 +81,7 @@ Each frame, JavaScript builds a clip-path polygon and sets it on the element. ea
 - Every frame, from t:
   - Dusk layer: clip-path = stroke(clamp(t, 0, 1)). Night layer: stroke(clamp(t − 1, 0, 1)). As you turn the dial, the new time is painted over from the left in brush bands (turning back un-paints it).
   - dark = clamp((t − 1.1) ÷ 0.8, 0, 1). Light shade opacity 1 − dark, dark shade dark. Text colour mixes indigo (20,26,74) toward paper white (255,241,224) by dark.
-  - The three bottom-left lines: weight of line i is w = clamp(1 − |t − i| × 1.6, 0, 1); clip-path = wipe(w) (hidden when w is 0).
+  - The three bottom-left lines: weight of line i is w = clamp(1 − |t − i| × 2, 0, 1); clip-path = wipe(w) (hidden when w is 0).
 - Mouse depth: move the picture box by −18px horizontally and −12px vertically times the mouse position (centre of the screen = 0, edges ±0.5), chasing it by 6% per frame, at scale 1.02.
 
 ■ Opening
