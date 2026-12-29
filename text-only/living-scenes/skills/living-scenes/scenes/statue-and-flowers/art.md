@@ -1,8 +1,9 @@
-# A statue among flowers: making new pictures
+# A statue among flowers: making the pictures with an image generator
 
-Only needed when the user wants different pictures. The finished set is already in `img/`.
+For an image generator, if you or the user has one. Change what is in [ ] to suit the user. Without a generator, use the
+user's photos or draw the pictures as described in `scene.md`.
 
-Step 1  To Codex: artwork (made as separate pieces so they can be layered and animated)
+Step 1  Artwork (made as separate pieces so they can be layered and animated)
 Use the image generation feature to make the artwork and save it as PNG files in a folder named "art" inside this folder. Do not draw shapes with code.
 
 This is the artwork for the first screen of the site of [a fictional perfume brand "Aurevia"]. A statue and flowers are layered over a background; only the flowers sway and petals drift down, so each part is a separate picture.
@@ -20,7 +21,7 @@ Pictures to make
 4. petals.png (1024x1024, transparent background) … six fallen rose petals, spaced well apart from each other.
 If you cannot make a transparent background, fill the background with flat green #00FF00 instead.
 
-Step 2  To Claude: make the artwork lighter
+Step 2  Then: make the artwork lighter
 Save the PNG files in the "art" folder as webp files in the "img" folder.
 - hero_bg: webp, 1800px wide.
 - The others: trim the transparent margins and save as webp with transparency, with the long side at statue 1500px and flowers 1000px. For any picture with a green #00FF00 background, make the green transparent first.

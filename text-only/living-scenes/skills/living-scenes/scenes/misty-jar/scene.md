@@ -7,32 +7,56 @@ leaves drift down.
 
 It plays by itself. Take screenshots at 0.6, 4 and 9 seconds, and once with reduced motion.
 
-## The pictures in `img/`
+## The pictures to make
 
-All finished and cut out. Don't redraw, recolour, key or trim them.
+The pictures don't come with the skill. Get them in one of the three ways in `SKILL.md`, and save them in `img/` with these
+names (`.svg`, `.webp` or `.png`).
 
 | Files | What they are |
 |---|---|
-| `hero_bg` | misty hills with rows of tea bushes, pale lilac and pink sky |
-| `statue` | round pale green jar, its lid covered with paper and tied with cord |
-| `flowers_left`, `flowers_right` | branches with white tea flowers, a few orange leaves at the right |
-| `petal_1` to `petal_6` | three young leaves and three white petals |
+| `hero_bg` | misty hills under a pale sky, 1800x1200, the left half calm |
+| `statue` | the jar, about 1180x1500, transparent, trimmed to its edges (the file is called `statue` in every scene of this kind) |
+| `flowers_left`, `flowers_right` | branches for the two bottom corners, 1000x1000, transparent |
+| `front` | phone layout only: a low bank of dark leaves, 1200x500, transparent above |
+| `petal_1` to `petal_6` | three leaves and three petals, 160px, transparent |
+
+### Drawing them in code
+
+- **Background.** Six or more ridges, one behind another. The farthest is almost the colour of the sky (#D9D4E3), the nearest is
+  #6F9080. Between them, bands of mist: long flat shapes in the sky colour, not blur. On the near hills, curved rows of bushes or
+  the plants the user works with. The name and the top bar are white, so the upper sky must be a middle
+  tone: from #9A93BE to a dusty pink #C9A0AE at the top right. The light comes from there.
+- **Jar.** Draw one side of the outline as a smooth curve and mirror it: lid, short neck, wide shoulder at a third of the height,
+  narrower foot. Inside that outline: a shaded band down the left side, a lit band down the right, one sharp highlight on the
+  right shoulder, a bounce of the ground colour near the foot, and fine crackle lines. A paper cover over the lid, tied with a cord
+  that has two loose ends. Celadon #A9C6BE, shade #5F8580, light #E3EEE6. Change the vessel to suit the user: a honey jar, a
+  candle, a bottle, a teapot. It carries no label and no lugs or handles: two of them look like eyes.
+- **Corners** (`flowers_left`, `flowers_right`, 1000x1000, transparent). They grow from the bottom corner and lean towards the middle.
+  Two or three long curved stems in front, others behind in a darker tone. The bottom and the outer side must be full, with no gap,
+  because they stand at the screen edge. On the inner side every leaf must end inside the picture, not at a straight cut. Make the right one different from the left, not a mirror of it. Leaves in pairs with
+  a middle vein and two tones, white flowers with a yellow centre seen from different sides, some buds.
+- **Front bank** (`front`). A low, dark row of the same leaves that covers the foot of the jar and the lower edges of the corners.
+- The headline stands on the left corner picture, from its middle down. Keep that part dark and calm, with no light flowers or foam in
+  it. On a phone it also crosses the main picture, so raise the shade there until every word can be read.
+- **Leaves and petals.** Slightly curled, two tones each.
 
 ## What to change for the user
 
 - The name (large, and small at the top left), the headline, the links, the buttons, the alt text and the page title.
-- It suits tea, honey, jam, pickles, ceramics, candles, herbal products, spas and quiet restaurants. The jar has no label, so it can hold whatever the user sells. The jar, the tea branches and the tea hills are fixed. For anything but tea, say that the hills are tea fields.
+- It suits tea, honey, jam, pickles, ceramics, candles, herbal products, spas and quiet restaurants. The jar has no label, so it can hold whatever the user sells. Draw the plants and the hills to suit their product.
 - The headline is two short lines, each at most 24 letters in Latin script or 10 in Japanese. No paragraph under it.
-- Every link and button needs somewhere to go. Leave out the ones the user can't fill, and say so.
+- Every link and button needs somewhere to go. Leave out the ones the user can't fill, and say so. The main button stays: if it has
+  no link yet, use a plain placeholder such as `#book` and tell the user first thing that it doesn't work until they send you the address.
 - The labels in [ ] are the sample's. Write labels for where the user's links go. With only one link, keep the light button and the pill, and leave the rest out.
 - The user's main action is the light button, and the outline button at the top right repeats it.
 
 **The big name.** It was sized for 7 letters. After the fonts load, measure it in script.js and scale the font size down
-until it is at most 86% of the screen width. Keep the name on one line. The
+until it is at most 86% of the screen width. A name of 5 letters or fewer may grow until it fills about 60%, as long as the main picture still covers only its lower part. Keep the name on one line. The
 jar covers some letters on purpose, because the full name is also at the top left.
 
 The lid must touch the name, or the two look unrelated. The lid is at 37% of the screen height on a desktop. When the name ends up less tall than
-the sample's (a long name, or Japanese), keep its size and lower it: set its top so that the bottom of the letters is at 39% of the screen height. On a phone,
+the sample's (a long name, or Japanese), keep its size and lower it: set its top so that the bottom of the letters is at 39% of the screen height. To find that
+line, put an empty inline-block of zero height in the name for a moment and read its `getBoundingClientRect().bottom`. On a phone,
 a band of mist between the name and the lid is part of the picture; put a name like that at top 19svh.
 
 **Fonts.** Imbue has Latin letters only. For a Japanese name use Noto Serif JP 400 at 60% of the size below. For Japanese
@@ -48,7 +72,7 @@ The words in [ ] are the sample's.
 ■ Overall
 - Google Fonts, display=swap: Imbue (300, 400) for the name, Cormorant Garamond (500, 600) for the rest.
 - Colours: deep ink green #1F2E2C, cream #F4F1EA, celadon #A9C6BE. No gold, no black. White text on the picture.
-- The page is exactly one screen tall (100svh, minimum 620px), overflow hidden. Phone layout: width 760px or less.
+- The page is exactly one screen tall (100svh, minimum 620px), overflow hidden. Phone layout: width 760px or less, or any screen taller than it is wide (`max-aspect-ratio: 1/1`).
 
 ■ Layers, back to front
 background → glow → big name → jar → petals (z 3) → flowers left and right (z 3, after the petals) → shade (z 4) → text (z 5) → top bar (z 50)
@@ -67,7 +91,7 @@ motion. Otherwise one transform overwrites the other. Place the jar box with the
 - Glow: radial-gradient(60% 50% at 70% 25%, rgba(255,228,226,.5), transparent 70%) over the whole screen.
 - Big name: top 9vh, centred, Imbue 300, clamp(110px,21vw,360px), line-height .9, letter-spacing -.01em, white at .88. Phone: top 13svh, 27vw.
 - Jar: height 68vh, bottom -5vh, left 50%, translate -32% 0, width auto and max-width none (a max-width squashes it). Its lid just touches the lower part of the name. Phone: height 44svh, bottom 12svh, translate -50% 0.
-- Flowers: width min(42vw,620px), bottom -3vh, left one at left -4vw, right one at right -4vw. Phone: width 62vw, bottom 10svh, and 14vw past each side.
+- Flowers: width min(42vw,620px), bottom -3vh, left one at left -4vw, right one at right -4vw. Phone: width 62vw, bottom 10svh, and 14vw past each side, with `front` over their lower edges: full width, bottom 0, about 24svh high, z 3.
 - Shade, only so that the text can be read: radial-gradient(55% 55% at 12% 88%, rgba(31,46,44,.6), transparent 70%). Phone: instead, a vertical gradient over the
   bottom 42%, transparent → rgba(31,46,44,.75).
 - Text: left clamp(20px,6vw,96px), bottom clamp(40px,10vh,110px), max-width 560px. Phone: 20px at both sides, bottom 44px.

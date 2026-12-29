@@ -8,29 +8,55 @@ drags a small sun, and the same town is painted over again: morning, dusk, night
 It plays by itself, then waits for the visitor. Take screenshots at 0.9, 2.6 and 9 seconds, once with reduced motion, and test the dial as described under
 "Checks for this scene".
 
-## The pictures in `img/`
+## The pictures to make
 
-All finished. The four versions of each size line up exactly, so never crop or move one of them on its own.
+The pictures don't come with the skill. Get them in one of the three ways in `SKILL.md`, and save them in `img/` with these
+names (`.svg`, `.webp` or `.png`).
 
 | Files | What they are |
 |---|---|
-| `town_line`, `town_morning`, `town_dusk`, `town_night` | the same view four times, landscape |
-| `town_line_tall`, `town_morning_tall`, `town_dusk_tall`, `town_night_tall` | the same four for phones |
+| `town_line`, `town_morning`, `town_dusk`, `town_night` | the same view four times, landscape, 1536x1024 |
+| `town_line_tall`, `town_morning_tall`, `town_dusk_tall`, `town_night_tall` | the same four for phones, 1024x1536 |
+
+The four versions of each size must line up exactly, because one is painted over another. Never crop or move one on its own.
+
+### Drawing them in code
+
+This is the easiest scene to draw: write **one** function, `town(width, height, palette)`, and call it with four palettes.
+The geometry and the random numbers stay the same, so the four versions line up by themselves.
+
+- **View.** You stand at the top of stone steps that run straight down to the sea. The horizon is at 50% across, 34% down
+  (tall: 50%, 38%), and every level line, such as a window sill or a roof edge, runs to that point. The steps go **down**, so their
+  side edges meet lower, at about 53% down. If they ran to the horizon too, they would hide the sea. Sky above, then a strip of sea, a small headland with a lighthouse to the right of the centre, and the steps
+  filling the lower middle, getting wider towards you.
+- **Houses.** Seven or more on each side, drawn from the farthest to the nearest. Every wall, roof and window follows the
+  horizon point. The nearest are taller than the screen and cut off by its edge. Vary height, wall colour, roof angle and
+  window pattern. Add awnings, balconies, flower pots, hanging lamps, a cat on a wall, wires from a pole.
+- **Room for the name.** It is centred over the sky and the upper roofs. On a wide screen `cover` cuts the top and bottom of the
+  picture, so test at 1440x900: keep the lighthouse, and the dusk sun, to the side of the name or below it.
+- **Steps.** Rows that get closer together with distance, each stone a slightly different tone, a lighter front edge.
+- **Morning:** sky #FFC2CF to #BFE6F2, sea #39D0C8, walls pink, coral, cream and teal, shadows violet, lamps off.
+- **Dusk:** sky #FF8A6B to #FFC27A, a low sun on the horizon with a broken streak of light on the sea, walls deeper and warmer,
+  half the windows lit.
+- **Night:** sky #141A4A to #3A2A7A with stars, walls in blue and violet, nearly every window and lamp lit in #FFC46B, with small
+  streaks of that light on the steps, a beam from the lighthouse.
+- **Line:** paper #FFF1E0, only the outlines of the same shapes, indigo, 1 to 1.6px. Fill each shape with the paper colour, so
+  that a near house hides the lines of the houses behind it. Leave out the smallest details.
+- Choose a town that fits the user: whitewashed walls, brick, timber or tiles. Don't write words on the signs.
 
 ## What to change for the user
 
 - The name, the small line under it, the three sayings, the links, the alt text and the page title. Keep "drag the sun", in the page's language.
-- It suits inns, guest houses, seaside cafés, restaurants, travel and towns. The town is fixed: old wooden Japanese houses on
-  stone steps, with signs that read inn 宿, tea 茶, bath 湯, tide 潮 and slope 坂. The big red curtain at the right reads "inn" (in the phone pictures the inn sign is at the left). Say so when the user runs
-  something else, and never claim that the picture shows their real place.
+- It suits inns, guest houses, seaside cafés, restaurants, travel and towns. Draw houses that suit the
+  user's region, and never claim that the picture shows their real place.
 - The main action is the pill at the top right, with a label that fits its link ("Book a room"). There is no button on the picture.
 - The sayings may stay as they are for a place to stay. For anything else, write three new ones.
 - Every link needs somewhere to go. Leave out the ones the user can't fill, and say so. The main action stays: if it has no link yet, use a plain placeholder
   and tell the user first thing that it doesn't work until they send you the address.
 - The clock times are decoration. Don't write opening hours from them.
 
-**The big name.** It was sized for 8 letters. After the font loads, measure it in script.js and scale the font size down until it is at most 78% of the
-screen width on a desktop and 86% on a phone. One line only. It lies over roofs at both sides, so check that it can be read in all three times of day.
+**The big name.** It was sized for 8 letters. After the font loads, measure it in script.js and scale the font size until it is at most 78% of the
+screen width on a desktop and fills 80 to 86% on a phone. A short name may grow on a phone. One line only. It lies over roofs at both sides, so check that it can be read in all three times of day.
 The small line under it falls on the dark sea at dusk on a desktop: give it a soft text-shadow glow in paper white, or in indigo once the text is paper white.
 
 **Sayings.** Two short lines each, at most 14 letters a line in Latin script or 8 in Japanese. On a phone the dial sits beside them.
@@ -57,12 +83,12 @@ Each frame, JavaScript builds a clip-path polygon and sets it on the element. ea
 
 ■ The picture and the text (#hero)
 - Height 100vh (100svh where supported), overflow hidden, paper-white background.
-- Picture box (.scene): placed 3% beyond each edge, with four layers stacked inside (each full-size, object-fit: cover). From the bottom: sketch (town_line) → morning (town_morning) → dusk (town_dusk) → night (town_night). Morning's alt is ["A stone slope lined with old wooden houses, running down to a morning sea and a small lighthouse"]; the others have no alt and are hidden from screen readers. The dusk and night layers start fully hidden with clip-path.
+- Picture box (.scene): placed 3% beyond each edge, with four layers stacked inside (each full-size, object-fit: cover). From the bottom: sketch (town_line) → morning (town_morning) → dusk (town_dusk) → night (town_night). Morning's alt is ["Stone steps between houses, running down to a morning sea and a small lighthouse"]; the others have no alt and are hidden from screen readers. The dusk and night layers start fully hidden with clip-path.
 - Over the sketch layer, add one "morning colour underpainting": linear-gradient(180deg, #FF9FB8 0%, #FFC9A8 22%, #6FD6E0 40%, #B7A3E0 62%, #FF9FB8 100%), opacity 0.6, mix-blend-mode: multiply. Hidden at first (clip-path).
 - Two shades that keep the text readable (not clickable):
   - Light shade: linear-gradient(180deg, rgba(255,241,224,.55) 0%, rgba(255,241,224,0) 34%) layered with linear-gradient(20deg, rgba(255,241,224,.6) 0%, rgba(255,241,224,0) 38%).
   - Dark shade (opacity 0 at first): linear-gradient(180deg, rgba(20,26,74,.55) 0%, rgba(20,26,74,0) 36%) with linear-gradient(20deg, rgba(20,26,74,.7) 0%, rgba(20,26,74,0) 42%).
-- Top bar (over the picture, split left and right, padding 22px pad, 19px): on the left an italic ["Shiozaka"] (22px); on the right ["The inn", "Getting here"] (19px, gap 28px, opacity 0.86, 1 on hover), then the main action ["Stay a night"] as a pill (19px, padding 9px 20px, background indigo, paper-white text; at night the two colours swap). On phones keep only the pill, 17px.
+- Top bar (over the picture, split left and right, padding 22px pad, 19px): on the left an italic ["Shiozaka"] (22px); on the right ["The inn", "Getting here"] (19px, gap 28px, opacity 0.86, 1 on hover), then the main action ["Stay a night"] as a pill (19px, padding 9px 20px, background indigo, paper-white text; at night the two colours swap). On phones keep only the pill, 17px, without the name at the left.
 - Title (centred, top clamp(64px,10vh,110px), not clickable): ["SHIOZAKA"], size clamp(64px,15.5vw,250px), line-height 0.86, letter-spacing −0.025em. 6px below it, italic clamp(17px,1.5vw,22px): ["a small inn on a slope to the sea"]. On phones, top 84px.
 - Bottom-left line (left pad, bottom clamp(26px,6vh,64px), width min(520px,62vw)): size clamp(34px,4.2vw,64px), line-height 0.98. Three lines stacked in the same place, swapped by the time of day: ["Wake up / to the sea.", "Walk down / with the sun.", "Sleep under / the lanterns."] (second line italic). On phones 31px, width 56vw, bottom 34px.
 - Text colour: changes from indigo to paper white with the time of day (see "The time dial").
@@ -72,7 +98,7 @@ Each frame, JavaScript builds a clip-path polygon and sets it on the element. ea
 - Dial (176x150, touch-action: none so it can be dragged by finger):
   - SVG arc: centre (88, 88), radius 68, a 240° arc from lower-left (−120°) over the top to lower-right (+120°) (M 29.5 121.8 A 68 68 0 1 1 146.5 121.8). A thin line (1px, opacity 0.55) with a thick line on top (2.2px, round caps) showing progress (stroke-dasharray at t ÷ 2 × 100). Dots of radius 3 at the left end, the top and the right end of the arc.
   - Sun: a 42px circle. radial-gradient(circle at 38% 36%, #FFE3A8 0 30%, #FFB35C 62%, #FF8A6B 100%), with a 6px ring of rgba(255,179,92,.28) and a 26px glow of rgba(255,138,107,.75). Build an arm so the sun's centre sits on the arc (68px from the centre) and rotate it by a = −120 + t × 120 degrees. Counter-rotate the sun itself so it always stays upright.
-  - At night a moon fades in over the sun: radial-gradient(circle at 62% 40%, transparent 0 44%, #FFF1E0 45%) (a crescent shape), glow 22px rgba(255,241,224,.55). Its opacity is clamp(t − 1.2, 0, 0.8) ÷ 0.8.
+  - At night a moon fades in over the sun: radial-gradient(circle at 62% 40%, transparent 0 44%, #FFF1E0 45%) (a crescent shape) over a dark disc of #1B2258 that hides the sun, glow 22px rgba(255,241,224,.55). Its opacity is clamp(t − 1.2, 0, 0.8) ÷ 0.8.
   - Three text buttons, placed beside the role="slider" element and not inside it, or screen readers miss them (16px, opacity 0.75; the current time is italic at opacity 1), each centred on a point measured from the dial's top left corner (the dial is 150px high, so two of them lie just below it): ["Morning"] at x 16, y 158; ["Dusk"] inside the arc at x 88, y 64; ["Night"] at x 160, y 158. The sun never covers them there. Give each an invisible tap area at least 40px high. On phones the same points × 0.78, with Morning and Night 6px further in. Clicking one goes to that time.
   - 26px below the dial, italic 16px: ["drag the sun"]. It fades out over 0.6s after the first touch.
   - On phones: dial 136x118 (scale the whole SVG evenly; the arc centre is 68px from the left and 69px from the top), arm 54px, sun 34px, text 14px; box at right 10px, bottom 18px, padding 12px 12px 8px, radius 22px.
@@ -105,7 +131,8 @@ Each frame, JavaScript builds a clip-path polygon and sets it on the element. ea
 - One requestAnimationFrame loop moves the time towards its target, repaints the dusk and night layers, and follows the mouse.
 
 ■ Reduced motion
-- No clock and no sketch. The morning picture, the name, the saying and the dial are there from the start. The dial still works.
+- No clock and no sketch. The morning picture, the name, the saying and the dial are there from the start. The dial still works, but the
+  pictures and the sayings cross-fade in .3s without the brush, and nothing follows the mouse.
 
 ## Checks for this scene
 

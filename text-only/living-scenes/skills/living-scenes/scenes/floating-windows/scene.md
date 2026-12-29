@@ -7,32 +7,42 @@ forward and gather into one panel.
 
 It moves with the scroll. Take a screenshot at 4 seconds, then at the top, the middle and the end of the scroll, and once with reduced motion.
 
-## The pictures in `img/`
+## The pictures to make
 
-54 finished square pictures in one drawing style, `tile_XX.webp`. A person in blue is doing each thing:
+The pictures don't come with the skill. Get them in one of the three ways in `SKILL.md`, and save them in `img/` with these
+names (`.svg`, `.webp` or `.png`).
 
-a01 pottery, a02 baking bread, a03 telescope on a roof, a04 sewing, a05 greenhouse, a06 tea ceremony,
-a07 darkroom, a08 giant chess, a09 hot air balloon, a10 bridge over a koi pond,
-b01 climbing wall, b02 calligraphy, b03 cooking, b04 embroidery, b05 walking on piano keys, b06 camping,
-b07 library, b08 canoe in autumn, b09 stained glass, b10 flower shop,
-c01 skiing, c02 record shop, c03 cycling in a seaside town, c04 chair making, c05 painting,
-c06 coffee roasting, c07 fly tying, c08 lighthouse at night, c09 paper cranes, c10 star map,
-d01 fishing, d02 glass blowing, d03 vegetable garden,
-e01 sailing, e02 flower arranging, e03 saxophone, e04 horse riding, e05 sushi, e06 candle making,
-e07 leatherwork, f01 archery, f02 soba noodles, f03 bonsai, f04 block printing, f05 Japanese sweets,
-f06 tennis, f07 cheese making, g01 hiking, g02 vineyard, g03 letterpress, g04 ice skating,
-g05 perfume making, g06 clock repair, g07 beekeeping.
+Square pictures in one style, 640x640, `tile_01` to `tile_28` or more. Each shows one thing the user offers, or something that
+belongs to it. **The user's own photos are the best choice here.** Ask once whether they have some. Crop them square.
+
+### Drawing them in code
+
+- Draw at least 14 different pictures: first the things the user offers, then the tools, places and results that belong to them.
+  The list of scenes in `art.md` can give you ideas. Then save each one again with another colour scheme and one object changed or
+  moved, until you have 28. Don't mirror them, because the light must stay on one side.
+- The rules here win over `drawing.md`: flat fills and one shadow tone, and no need for five layers.
+- **A thing, not a person.** Each picture is a small still life or a small place seen from diagonally above: a pot on a wheel with
+  tools around it, a pan on a stove, a jar of brushes by a half-finished painting, a boat at a jetty.
+- One large object fills about 60% of the square, two or three smaller ones stand around it, and one is cut off by the edge. Every
+  object stands on a surface with its own pattern: floorboards, tiles, a cloth, grass, water.
+- Outlines of even weight in navy #1F2440, about 5px, with flat fills inside and one flat shadow tone. No gradients.
+- Only these colours: red #E2584B, orange #F08A4B, yellow #F6C84C, green #3BA57F, pale green #8FD1B0, blue #3E6CC4, light blue
+  #8FB6E8, cream #F7E8CC, pale peach #F2B8A8, navy #1F2440. Three to five per picture, with a different main colour from its
+  neighbours.
+- Lay all of them side by side on one sheet and look at it. Redraw the ones you can't name at a glance, and any two that look
+  alike.
+- No words, numbers or logos.
 
 ## What to change for the user
 
 - The name, the two menu words, the headline, the closing line, the buttons and where they link.
-  Keep each headline line within 30% of the screen width on a desktop, about 18 Latin or 10 Japanese letters.
+  Keep each headline line within 30% of the screen width on a desktop, about 18 Latin or 10 Japanese letters. Measure it.
   Longer lines run under the nearest window.
 - **Which pictures come first.** The first 12 in the list (9 on a phone) are on the windows when the
   page opens, and the same ones fill the finished panel. Start with the things
   the user actually offers, then fill up with the closest ones.
-- **How many pictures.** 24 windows' faces are in use at once on a desktop (18 on a phone), so a list of 28
-  or more works smoothly. With fewer than 24, let pictures repeat, but not on two windows facing the visitor.
+- **How many pictures.** 24 windows' faces are in use at once on a desktop (18 on a phone). With fewer, let pictures repeat,
+  but not on two windows facing the visitor.
 - The user's own photos work well here. Crop them square, 640px or larger.
 - For a page without Japanese, use Noto Serif instead of Noto Serif JP. It is a much smaller download.
 - For a page in Japanese, keep phrases whole: wrap each phrase in an inline-block span, so a word never breaks in
@@ -40,7 +50,8 @@ g05 perfume making, g06 clock repair, g07 beekeeping.
 
 ## Blueprint
 
-The first view of a site, one screen that stays put while you scroll through 3.2 screens. HTML, CSS and
+The first view of a site, one screen that stays put while you scroll through 3.2 screens (the page is 420vh tall: 320vh of scroll
+and the screen itself). HTML, CSS and
 JavaScript only. Animate only transform and opacity. Phone layout: narrower than 760px.
 
 **Space (behind everything, 6% larger than the screen on every side)**
@@ -74,7 +85,8 @@ JavaScript only. Animate only transform and opacity. Phone layout: narrower than
   rotateZ -14 to 14. The spin is rotateY. Order: translate3d, rotateX, rotateY, rotateZ, scale.
 - It bobs: 10px x sin(time x .6 + its own offset).
 - Farther windows are fainter: opacity 1 + (current z) / 1800, between .5 and 1, so they are solid in the panel. Set this on the two **faces**. Opacity on
-  the window itself flattens its 3D and the back never shows.
+  the window itself flattens its 3D and the back never shows. If other windows show through, put the opacity on the picture
+  inside the face and leave the navy frame solid: the picture then darkens with distance.
 - When a side turns away (the angle passes 90 or 270), give that hidden side the next picture from
   the list that is on no window at that moment. At the start, window i has picture i in front and picture 12 + i
   (phone 9 + i) on its back.
@@ -91,7 +103,8 @@ away and fades in: smootherstep((seconds - .2 - i x .09) / 1.6).
   changing pictures on hidden sides. If u returns to 0, forget
   the target.
 - The panel: 4 columns by 3 rows (phone 3 by 3), windows at scale .64 (phone .66), spacing = window size x scale
-  x 1.07, centred on the screen and moved up by 6% of the screen height (phone 4%).
+  x 1.07, centred on the screen and moved up by 6% of the screen height (phone 4%). If the finished panel looks
+  blurred, leave a tiny turn of 0.01 degrees on each window.
 - The first headline fades and rises 30px: 1 - smootherstep(p / .3). The closing line fades in from 20px below:
   smootherstep((p - .78) / .15). Switch off clicks on whichever is hidden.
 - Halfway through, some windows are in the panel and others still float. That is intended.
@@ -102,7 +115,7 @@ and the near ones 24px the other way; with the scroll they move up 40px and 110p
 
 **Words**
 - Top bar, fixed, padding 18px and clamp(20px,4vw,56px): the name (Imbue 30px, phone 24px) on the left; two
-  links (14px) and a round white-outlined button (13px) on the right. Phones show the name and the button only.
+  links (Noto Serif, 14px) and a round white-outlined button (13px) on the right. Phones show the name and the button only.
 - Bottom left, at left clamp(20px,5vw,80px) and bottom clamp(36px,9vh,100px) (phone 20px and 64px): a two-line
   headline (Noto Serif, 500, clamp(26px,2.8vw,40px), phone 23px, line height 1.55, white) and two pill buttons,
   12px apart: one filled with linear-gradient(135deg,#FFFFFF,#BCD7FF) and #0D1533 text, one white-outlined.

@@ -7,28 +7,54 @@ the two corners, and small pearls and bubbles float up. Nothing shouts: it is a 
 
 It plays by itself. Take screenshots at 0.6, 4 and 9 seconds, and once with reduced motion.
 
-## The pictures in `img/`
+## The pictures to make
 
-All finished and cut out. Don't redraw, recolour, key or trim them.
+The pictures don't come with the skill. Get them in one of the three ways in `SKILL.md`, and save them in `img/` with these
+names (`.svg`, `.webp` or `.png`).
 
 | Files | What they are |
 |---|---|
-| `hero_bg` | a calm sea at dawn, the horizon a third up, a hazy headland at the right |
-| `statue` | an open, pearly shell holding one large pearl (the file keeps the name `statue`) |
-| `flowers_left`, `flowers_right` | breaking waves and coral for the two bottom corners (the right one with a small spiral shell) |
-| `petal_1` to `petal_6` | three small pearls and three bubbles that float up |
+| `hero_bg` | a calm sea at dawn, 1800x1200, the horizon a third up, a hazy headland at the right, the left half calm |
+| `statue` | an open shell holding one large pearl, about 1000x1500, transparent, trimmed to its edges (the file is called `statue` in every scene of this kind) |
+| `flowers_left`, `flowers_right` | waves and coral for the two bottom corners, 1000x1000, transparent |
+| `petal_1` to `petal_6` | three small pearls and three bubbles, 160px, transparent |
+
+### Drawing them in code
+
+- **White text.** The name and the top bar are white, so the upper sky must be a middle tone. Pale skies hide them.
+- **Light.** The sun is low at the right, near the horizon. Shell, pearl and waves are lit from the right, and the headland is a dark,
+  hazy shape against it.
+- The headline stands on the left corner picture, from its middle down. Keep that part dark and calm, with no light flowers or foam in
+  it. On a phone it also crosses the main picture, so raise the shade there until every word can be read.
+
+- **Background.** Sky in 8 to 12 flat bands from #7FB3B5 at the top to coral and pearl at the horizon, with long thin clouds. Sea in
+  rows of short horizontal dashes, small and close at the horizon, long and wide near you, with a column of warm dashes under
+  the light.
+- **Shell.** A tall fan standing on its hinge: 11 to 15 ribs from one point at the bottom, ending in a scalloped edge. Each rib has a
+  lit and a shaded side. Four or five growth lines run across all the ribs. Inside, coral at the hinge to pearl white at the
+  edge. In front of it, the lower half, seen from the side as a shallow bowl, joined to the fan by a
+  hinge at the back. At its foot, a little foam and a few tiny bubbles, so that it sits in the water. The pearl sits in the bowl and takes up a third
+  of its width.
+- **Pearl.** A circle with a base of #F3EEE8, a shaded crescent in blue-green, a warm bounce from the shell at the bottom, one small
+  sharp highlight, and its shadow on the shell.
+- **Corners** (`flowers_left`, `flowers_right`, 1000x1000, transparent). They grow from the bottom corner and lean towards the middle.
+  Curling waves in three tones with cut-out foam edges, and branching coral in front. Fill the hollow under a curl with dark water, or the pale sky
+  shows through behind the headline. The bottom and the outer side must be full, with no gap,
+  because they stand at the screen edge. On the inner side every leaf must end inside the picture, not at a straight cut. Make the right one different from the left, not a mirror of it.
+- **Bubbles.** A thin ring, a highlight and a lighter lower edge. No fill.
 
 ## What to change for the user
 
 - The name (large, and small at the top left), the headline, the links, the buttons, the alt text and the page title.
-- It suits jewellery, bridal, skincare, seaside hotels and spas. The shell and the sea are fixed, so say so when the business is something else.
+- It suits jewellery, bridal, skincare, seaside hotels and spas. For another business, choose another scene.
 - The headline is two short lines, each at most 28 letters in Latin script or 10 in Japanese. No paragraph under it.
-- Every link and button needs somewhere to go. Leave out the ones the user can't fill, and say so.
+- Every link and button needs somewhere to go. Leave out the ones the user can't fill, and say so. The main button stays: if it has
+  no link yet, use a plain placeholder such as `#book` and tell the user first thing that it doesn't work until they send you the address.
 - The labels in [ ] are the sample's. Write labels for where the user's links go. With only one link, keep the light button and the pill, and leave the rest out.
 - The user's main action is the light button, and the outline button at the top right repeats it.
 
 **The big name.** It was sized for 7 letters. After the fonts load, measure it in script.js and scale the font size down
-until it is at most 86% of the screen width. Keep the name on one line. The
+until it is at most 86% of the screen width. A name of 5 letters or fewer may grow until it fills about 60%, as long as the main picture still covers only its lower part. Keep the name on one line. The
 rim of the shell hides the lower part of some letters on purpose. Every letter must still be readable from its upper half. If a short
 word or a sign such as "&" is hidden, lower the shell box until it is not: on the desktop, bottom down to -12vh. A long name on a wide screen usually needs about -8vh.
 
@@ -45,7 +71,7 @@ The words in [ ] are the sample's.
 ■ Overall
 - Google Fonts, display=swap: Imbue (300, 400) for the name, Cormorant Garamond (500, 600) for the rest.
 - Colours: sea #7FB3B5, coral #E39B85, pearl #F3EEE8, sand #D9BFA0, deep indigo #23384A for the shade and the dark text only. No gold, no black. White text on the picture.
-- The page is exactly one screen tall (100svh, minimum 620px), overflow hidden. Phone layout: width 760px or less.
+- The page is exactly one screen tall (100svh, minimum 620px), overflow hidden. Phone layout: width 760px or less, or any screen taller than it is wide (`max-aspect-ratio: 1/1`).
 
 ■ Layers, back to front
 background → glow → big name → shell (`statue`) → pearls and bubbles (petals 1 to 6) (z 3) → flowers left and right (z 3, after the petals) → shade (z 4) → text (z 5) → top bar (z 50)
@@ -63,7 +89,7 @@ motion. Otherwise one transform overwrites the other. Place the shell box with t
 - Background: a box 4% bigger than the screen on every side, hero_bg with object-fit cover. Behind it, for slow connections, a gradient #9CC6C4 → #E8B9A8 (60%) → #7FB3B5.
 - Glow: radial-gradient(45% 35% at 62% 62%, rgba(241,190,170,.55), transparent 70%) over the whole screen.
 - Big name: top 9vh, centred, Imbue 300, clamp(110px,21vw,360px), line-height .9, letter-spacing -.01em, white at .88. Phone: top 13svh, 27vw.
-- Shell: height 72vh, bottom -4vh, left 50%, translate -30% 0, width auto and max-width none (a max-width squashes it). Its rim hides the lower part of the name. Phone: height 52svh, bottom 17svh, translate -50% 0, so that the pearl stays above the headline.
+- Shell: height 72vh, bottom -4vh, left 50%, translate -30% 0, width auto and max-width none (a max-width squashes it). Its rim hides the lower part of the name. Phone: height 52svh, bottom 17 to 22svh so that its foot stays clear of the headline, translate -50% 0, so that the pearl stays above the headline.
 - Flowers: width min(42vw,620px), bottom -3vh, left one at left -4vw, right one at right -4vw. Phone: width 62vw, bottom -2svh, and 14vw past each side. Never lift them so far that the straight bottom edge of the picture shows.
 - Shade, only so that the text can be read: radial-gradient(55% 55% at 12% 88%, rgba(35,56,74,.55), transparent 70%). Phone: instead, a vertical gradient over the
   bottom 42%, transparent → rgba(35,56,74,.75).

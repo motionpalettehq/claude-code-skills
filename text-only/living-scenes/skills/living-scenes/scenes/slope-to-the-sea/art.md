@@ -1,8 +1,8 @@
-# A slope down to the sea: making new pictures
+# A slope down to the sea: making the pictures with an image generator
 
-Only needed when the user wants different pictures. The finished set is already in `img/`.
-This scene uses pictures A and B only. Skip pictures C.
-Step 1  To Codex: pictures (the slope town at morning, dusk, night and as a sketch; four scenes of one day; the inn's entrance)
+For an image generator, if you or the user has one. Change what is in [ ] to suit the user. Without a generator, use the
+user's photos or draw the pictures as described in `scene.md`.
+Step 1  Pictures (the slope town at morning, dusk, night and as a sketch)
 
 Use image generation to make the pictures, and save them as PNG in the small folders named for each set (a, b) inside this folder's "art" folder. (You may also save them straight into "art" without a, b — just keep the file names exactly as given.) Don't draw shapes with code. When they are saved, give a short report of the file names and sizes.
 
@@ -29,6 +29,6 @@ Pictures B (save to "art\b"; all portrait 1024x1536; the same composition four t
 7. town_night_tall.png … Edit picture 5, keeping exactly the same composition, and make it night (same colours as 3).
 8. town_line_tall.png … Edit picture 5, keeping exactly the same composition, and make it a pencil sketch (drawn like 4).
 
-Step 2  To Claude: make the pictures lighter
+Step 2  Then: make the pictures lighter
 Take the PNGs in the "art" folder (they may be split into a, b or sit directly in "art" — find them by file name) and save every one into the "img" folder as webp, with the same name and the same size (you may use Python's Pillow). Convert to RGB and use the maximum compression effort (method 6). Quality 84.
 - Resulting webp files: town_morning, town_dusk, town_night and town_line, each in landscape and as _tall portrait: 8 in all.

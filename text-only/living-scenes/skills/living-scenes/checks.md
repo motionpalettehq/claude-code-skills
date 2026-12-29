@@ -26,6 +26,7 @@ Open every screenshot. Fix these before handing over:
 
 - the event of the scene is missing: the town never changes, the windows never gather
 - text over a busy part of the picture, text cut off, or text overlapping other text or buttons
+- a drawing you can't name at a glance, or one that looks unfinished next to the others
 - a seam, a gap or a hard picture edge, especially at the sides of the screen
 - people, wheels or furniture floating above the thing they should stand on
 - on the phone: buttons off the screen, or the main picture too small to read

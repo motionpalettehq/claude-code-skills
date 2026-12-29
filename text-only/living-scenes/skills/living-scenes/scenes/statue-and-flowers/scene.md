@@ -7,28 +7,54 @@ shouts: it is a painting that breathes.
 
 It plays by itself. Take screenshots at 0.6, 4 and 9 seconds, and once with reduced motion.
 
-## The pictures in `img/`
+## The pictures to make
 
-All finished and cut out. Don't redraw, recolour, key or trim them.
+The pictures don't come with the skill. Get them in one of the three ways in `SKILL.md`, and save them in `img/` with these
+names (`.svg`, `.webp` or `.png`).
 
 | Files | What they are |
 |---|---|
-| `hero_bg` | dawn sky with clouds, cypress trees, part of a stone arch at the right |
-| `statue` | white marble statue with a crown of flowers, seen from the side |
-| `flowers_left`, `flowers_right` | roses, hydrangeas and olive branches for the two bottom corners |
-| `petal_1` to `petal_6` | falling petals |
+| `hero_bg` | dawn sky with clouds, cypress trees, part of a stone arch at the right, 1800x1200, the left half calm |
+| `statue` | the main subject, portrait, about 1000x1500, transparent, trimmed to its edges |
+| `flowers_left`, `flowers_right` | flowers and branches for the two bottom corners, 1000x1000, transparent |
+| `petal_1` to `petal_6` | falling petals, 160px, transparent |
+
+### Drawing them in code
+
+- **White text.** The name and the top bar are white, so the upper sky must be a middle tone. Pale skies hide them.
+- **Light.** It comes from the right in every picture of this scene.
+- The headline stands on the left corner picture, from its middle down. Keep that part dark and calm, with no light flowers or foam in
+  it. On a phone it also crosses the main picture, so raise the shade there until every word can be read.
+
+**Don't draw the statue in code.** A figure drawn that way looks wrong. Make the subject a tall marble urn overflowing with
+flowers, and say so in your message. Where the blueprint says "statue" or "head", read "urn" and "the top of the bouquet".
+
+- **Background.** Sky in soft bands from #9FB8D0 to dusty rose, clouds as long flat shapes with a lit upper edge, a row of narrow
+  cypress trees in two tones on a low hill, and at the right edge part of a stone arch with visible blocks.
+- **Urn.** Draw one side of the outline as a smooth curve and mirror it: a wide lip, a narrow neck, a full body, a stem and a square
+  foot, two handles. It stands on a low stone ledge that runs off the bottom of the picture, because the blueprint cuts off the foot. White marble with a cool shaded side, a warm lit side and a few thin broken veins. The urn takes the lower half,
+  the bouquet the upper half.
+- **Bouquet.** 12 to 18 flowers of three kinds. A rose is 14 to 20 overlapping petals turning around an off-centre heart, darker
+  towards the middle. Turn some to the side, tuck some behind leaves, and let two stems break out of the outline. No two large roses alike.
+  Make the top of the bouquet narrow, one or two flowers wide, so that it covers one or two letters of the name and not a whole word.
+- **Corners** (`flowers_left`, `flowers_right`, 1000x1000, transparent). They grow from the bottom corner and lean towards the middle.
+  Two or three long curved stems in front, others behind in a darker tone. The bottom and the outer side must be full, with no gap,
+  because they stand at the screen edge. On the inner side every leaf must end inside the picture, not at a straight cut. Make the right one different from the left, not a mirror of it. Same
+  flowers as in the bouquet, larger.
+- **Petals.** Cupped, two tones each.
 
 ## What to change for the user
 
 - The name (large, and small at the top left), the headline, the links, the buttons, the alt text and the page title.
-- It suits fragrance, skincare, beauty, florists, wedding and massage studios. The statue and the roses are fixed, so say so when the business is something else.
+- It suits fragrance, skincare, beauty, florists, wedding and massage studios. Choose flowers that suit the user.
 - The headline is two short lines, each at most 24 letters in Latin script or 10 in Japanese. No paragraph under it.
-- Every link and button needs somewhere to go. Leave out the ones the user can't fill, and say so.
+- Every link and button needs somewhere to go. Leave out the ones the user can't fill, and say so. The main button stays: if it has
+  no link yet, use a plain placeholder such as `#book` and tell the user first thing that it doesn't work until they send you the address.
 - The labels in [ ] are the sample's. Write labels for where the user's links go. With only one link, keep the light button and the pill, and leave the rest out.
 - The user's main action is the light button, and the outline button at the top right repeats it.
 
 **The big name.** It was sized for 7 letters. After the fonts load, measure it in script.js and scale the font size down
-until it is at most 86% of the screen width. Keep the name on one line. The
+until it is at most 86% of the screen width. A name of 5 letters or fewer may grow until it fills about 60%, as long as the main picture still covers only its lower part. Keep the name on one line. The
 statue covers some letters on purpose, because the full name is also at the top left. It should cover part of a word, never a whole short word or a sign such as "&". If it
 does on the desktop, move the statue box from left 50% to the right, up to 66%, until the head covers letters of a longer word. Never let it hide
 the first letter of a word: "Rose" must not read as "ose". Move the statue a little further, or make the name smaller, until every word can still be read.
@@ -46,7 +72,7 @@ The words in [ ] are the sample's.
 ■ Overall
 - Google Fonts, display=swap: Imbue (300, 400) for the name, Cormorant Garamond (500, 600) for the rest.
 - Colours: plum #2E1F36, cream #F6EFE9, rose #D49A9A. No gold, no black. White text on the picture.
-- The page is exactly one screen tall (100svh, minimum 620px), overflow hidden. Phone layout: width 760px or less.
+- The page is exactly one screen tall (100svh, minimum 620px), overflow hidden. Phone layout: width 760px or less, or any screen taller than it is wide (`max-aspect-ratio: 1/1`).
 
 ■ Layers, back to front
 background → glow → big name → statue → petals (z 3) → flowers left and right (z 3, after the petals) → shade (z 4) → text (z 5) → top bar (z 50)
@@ -64,7 +90,7 @@ motion. Otherwise one transform overwrites the other. Place the statue box with 
 - Background: a box 4% bigger than the screen on every side, hero_bg with object-fit cover. Behind it, for slow connections, a gradient #8FA9C4 → #C8B6C2 (60%) → #E7CFC6.
 - Glow: radial-gradient(60% 50% at 70% 25%, rgba(255,236,220,.55), transparent 70%) over the whole screen.
 - Big name: top 9vh, centred, Imbue 300, clamp(110px,21vw,360px), line-height .9, letter-spacing -.01em, white at .88. Phone: top 13svh, 27vw.
-- Statue: height 92vh, bottom -2vh, left 50%, translate -38% 0, width auto and max-width none (a max-width squashes it). Its head covers the middle letters of the name. Phone: height 80svh, bottom -4svh, translate -50% 0.
+- Statue: height 92vh, bottom -2vh, left 50%, translate -38% 0, width auto and max-width none (a max-width squashes it). Its head covers the middle letters of the name. Phone: height 80svh, bottom -4svh, translate -50% 0. A long name is small on a phone: set its top so that the bouquet just touches the letters.
 - Flowers: width min(42vw,620px), bottom -3vh, left one at left -4vw, right one at right -4vw. Phone: width 62vw, bottom -2svh, and 14vw past each side.
 - Shade, only so that the text can be read: radial-gradient(55% 55% at 12% 88%, rgba(46,31,54,.55), transparent 70%). Phone: instead, a vertical gradient over the
   bottom 42%, transparent → rgba(46,31,54,.72).
