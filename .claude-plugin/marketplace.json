@@ -1,11 +1,17 @@
 {
   "name": "motion-palette",
-  "description": "Free Claude Code skills for websites that move well",
+  "description": "Free Claude Code skills for short animated films and websites that move well",
   "owner": {
     "name": "Motion Palette",
     "url": "https://motionsites.tech/"
   },
   "plugins": [
+    {
+      "name": "animated-short-film",
+      "source": "./plugins/animated-short-film",
+      "description": "Make a short animated film with a hero, a story and sound, drawn entirely in code and saved as an MP4.",
+      "category": "design"
+    },
     {
       "name": "living-scenes",
       "source": "./plugins/living-scenes",

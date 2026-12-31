@@ -1,0 +1,23 @@
+{
+  "name": "animated-short-film",
+  "version": "1.0.0",
+  "description": "Make a short animated film with a hero, a story and sound, drawn entirely in code and saved as an MP4.",
+  "author": {
+    "name": "Motion Palette",
+    "url": "https://motionsites.tech/"
+  },
+  "homepage": "https://motionsites.tech/skills/animated-short-film/",
+  "repository": "https://github.com/motionpalettehq/claude-code-skills",
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://github.com/motionpalettehq/claude-code-skills#animated-short-film",
+  "supportUrl": "https://motionsites.tech/contact/",
+  "privacyPolicyUrl": "https://motionsites.tech/privacy/",
+  "license": "MIT",
+  "keywords": [
+    "animation",
+    "short-film",
+    "video",
+    "storytelling",
+    "canvas"
+  ]
+}

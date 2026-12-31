@@ -1,12 +1,13 @@
-# Claude Code skills for websites that move
+# Claude Code skills for animation and websites that move
 
-Two free skills from [Motion Palette](https://motionsites.tech/?utm_source=github&utm_medium=readme&utm_campaign=skills).
-One puts a living picture at the top of your site. The other fixes motion that makes a page look cheap.
+Three free skills from [Motion Palette](https://motionsites.tech/?utm_source=github&utm_medium=readme&utm_campaign=skills).
+One turns a sentence into a short animated film. One puts a living picture at the top of your site. One fixes motion that makes a page look cheap.
 
 ![Five websites with moving scenes: a harbour town being painted in, a pearl in a shell, a tea jar, a statue among roses, and picture windows in space](docs/living-scenes.webp)
 
 | Skill | Say this to Claude |
 |---|---|
+| [**Animated Short Film**](#animated-short-film) | *"Make a 12-second film about a lighthouse that is afraid of the dark."* |
 | [**Living Scenes**](#living-scenes) | *"Make a hero section for my small tea shop. Everything is sold in jars."* |
 | [**One Good Move**](#one-good-move) | *"The animation on this page looks cheap. Fix it."* |
 
@@ -16,27 +17,43 @@ In Claude Code:
 
 ```
 /plugin marketplace add motionpalettehq/claude-code-skills
+/plugin install animated-short-film@motion-palette
 /plugin install living-scenes@motion-palette
 /plugin install one-good-move@motion-palette
 ```
 
-Take one or both. Claude uses them when your request fits, or you can call them yourself with
-`/living-scenes:living-scenes` and `/one-good-move:one-good-move`.
+Take only the ones you want. Claude uses them when your request fits, or you can call them yourself with
+`/animated-short-film:animated-short-film`, `/living-scenes:living-scenes` and `/one-good-move:one-good-move`.
 
 <details>
 <summary>Install by hand instead</summary>
 
-Copy `plugins/living-scenes/skills/living-scenes` or `plugins/one-good-move/skills/one-good-move` into
+Copy `plugins/animated-short-film/skills/animated-short-film`, `plugins/living-scenes/skills/living-scenes` or `plugins/one-good-move/skills/one-good-move` into
 `~/.claude/skills/` for every project, or into `.claude/skills/` for one project.
 
 </details>
+
+## Animated Short Film
+
+![A small white cat pulls a thread and the knitted night sky unravels](docs/animated-short-film.webp)
+
+Give Claude one sentence and get an MP4 with a hero, a story and sound. Claude draws every picture in code and calculates
+every sound, so there is no image, video or music generator behind it.
+
+It settles the story first, shows you one picture, then stops for your OK. After that it joins the whole film roughly and
+fixes the three worst things, at least three times. A checker looks for long waits, sudden jumps, sound that is too loud,
+and single drawings where something is missing.
+
+[Watch the film with sound, and a second one made by a Claude that had never used the skill](https://motionsites.tech/skills/animated-short-film/?utm_source=github&utm_medium=readme&utm_campaign=animated-short-film).
+
+It needs Node 22 or newer, ffmpeg, and Chrome, Edge or Chromium. Claude can't hear the sound, so listen before you publish.
 
 ## Living Scenes
 
 Ask Claude for a hero section and you often get a headline, two buttons and a gradient. This skill builds a scene
 instead. The artwork is included, so you don't need an image generator.
 
-Claude built the five sites at the top of this page with the skill. The shops are made up.
+Claude built the five sites at the top of this page with this skill. The shops are made up.
 
 | Scene | What happens | See it live |
 |---|---|---|
@@ -71,12 +88,13 @@ prints a spring as a CSS curve. They change nothing by themselves and send nothi
 
 ## Licence
 
+- **Animated Short Film** is [MIT](plugins/animated-short-film/LICENSE). The films you make are yours.
 - **One Good Move** is [MIT](plugins/one-good-move/LICENSE).
 - **Living Scenes**: the instructions and the script are [MIT](plugins/living-scenes/LICENSE). The scenes and pictures have
   [their own licence](plugins/living-scenes/skills/living-scenes/scenes/LICENSE.md). Use them on your own and your clients'
   websites, commercial ones too, without credit. Don't sell them or pass them on as templates, stock art or another skill.
 
-The pictures were made with AI image generation.
+The pictures in Living Scenes were made with AI image generation.
 
 ## More
 

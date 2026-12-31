@@ -1,0 +1,27 @@
+{
+  "story": "A small cat pulls a loose thread and the whole night comes undone.",
+  "hero": "A small white cat with a mint scarf",
+  "surprise": "The night was a blanket. The sun was asleep under it, and the sun is a giant cat.",
+  "width": 1920, "height": 1080, "duration": 12, "seed": 11,
+  "music": { "bpm": 104, "from": 0.2, "to": 10.9, "chords": ["Am", "F", "C", "G"], "rests": [[1.75, 2.7], [7.1, 7.95]] },
+  "events": [
+    { "id": "drop",  "t": 0.6,  "what": "A loose thread drops out of the knitted sky", "sound": "twinkle", "gain": 0.7 },
+    { "id": "tap",   "t": 1.4,  "what": "The cat taps it", "sound": "pop", "pan": 0.2 },
+    { "id": "grab",  "t": 1.9,  "what": "Two paws take hold", "sound": "squeak", "pan": 0.2 },
+    { "id": "lean",  "t": 2.25, "what": "It leans back and pulls. Nothing moves", "sound": "rise", "length": 0.45, "gain": 0.6 },
+    { "id": "row1",  "t": 2.7,  "what": "The first row of the night comes undone", "sound": ["pop", "zip"], "length": 1.2 },
+    { "id": "row2",  "t": 3.9,  "what": "Second row. Stars fall off like beads", "sound": ["zip", "twinkle"], "length": 0.9, "gain": 0.8 },
+    { "id": "row3",  "t": 4.8,  "what": "Third row. A golden dome shows on the horizon: sunrise", "sound": ["zip", "bell"], "length": 0.7, "note": 76 },
+    { "id": "row4",  "t": 5.5,  "what": "Fourth row, faster", "sound": ["zip", "bell"], "length": 0.6, "note": 79 },
+    { "id": "row5",  "t": 6.1,  "what": "Fifth row, faster still", "sound": ["zip", "bell"], "length": 0.5, "note": 81 },
+    { "id": "row6",  "t": 6.6,  "what": "The last row", "sound": ["zip", "bell"], "length": 0.5, "note": 84 },
+    { "id": "sit",   "t": 7.1,  "what": "The thread ends. The cat sits down hard. It is morning, and quiet", "sound": "thud", "gain": 0.7 },
+    { "id": "ear1",  "t": 7.4,  "what": "The sun grows an ear", "sound": "pop", "pan": -0.4 },
+    { "id": "ear2",  "t": 7.65, "what": "And another ear", "sound": "pop", "pan": 0.1 },
+    { "id": "rise",  "t": 7.95, "what": "The sun gets up. It is a giant cat", "sound": "big", "big": true },
+    { "id": "yawn",  "t": 8.8,  "what": "It yawns, and the wind blows over the town", "sound": "whoosh", "length": 1.0 },
+    { "id": "hop",   "t": 9.65, "what": "The small cat hops on to its ball of night", "sound": "pop", "pan": 0.4 },
+    { "id": "paws",  "t": 10.1, "what": "Two huge paws settle on the roofs", "sound": "thud", "gain": 0.6 },
+    { "id": "sleep", "t": 10.5, "what": "Both cats go back to sleep", "sound": "bell", "note": 72 }
+  ]
+}

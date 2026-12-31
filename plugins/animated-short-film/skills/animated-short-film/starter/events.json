@@ -1,0 +1,12 @@
+{
+  "story": "One sentence: who wants what, and what turns out to be true.",
+  "hero": "Who the viewer follows, and the shape and colour they are known by",
+  "surprise": "What the viewer learns at the big moment",
+  "width": 1920, "height": 1080, "duration": 12, "seed": 7,
+  "music": { "bpm": 96, "from": 0.2, "to": 10.9, "chords": ["C", "Am", "F", "G"], "rests": [] },
+  "events": [
+    { "id": "enter", "t": 0.5, "what": "The ball drops in", "sound": "pop" },
+    { "id": "land",  "t": 1.0, "what": "It lands and squashes", "sound": "thud" },
+    { "id": "big",   "t": 8.0, "what": "Replace all of this with your own story", "sound": "big", "big": true }
+  ]
+}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Film</title>
+<style>
+  body { margin: 0; background: #1b1830; color: #fff; font: 14px/1.4 system-ui, sans-serif; min-height: 100vh; display: grid; place-content: center; gap: 12px }
+  canvas { display: block; max-width: 96vw; max-height: 86vh }
+  form { display: flex; gap: 12px; align-items: center } input { flex: 1 } button { font: inherit; padding: 6px 16px }
+</style>
+<canvas id="c"></canvas>
+<form id="bar"><button id="play">Play</button><input id="seek" type="range" min="0" step="0.01" value="0" aria-label="Time"><output id="time">0.00</output></form>
+<script src="kit.js"></script>
+<script src="film.js"></script>
+<script>
+// Playing here and rendering to a file use the same draw(ctx, t), so what you see is what you get.
+window.onerror = (m, f, l) => { window.filmError = `${m} (${f}:${l})`; };
+window.filmReady = (async () => {
+  const plan = await (await fetch('events.json')).json(), c = document.getElementById('c'), g = c.getContext('2d');
+  const E = Object.fromEntries(plan.events.filter(e => e.id).map(e => [e.id, e.t]));
+  Object.assign(film, { fps: 24, drawings: 12, width: plan.width, height: plan.height, duration: plan.duration });
+  c.width = film.width; c.height = film.height; await document.fonts.ready; if (film.setup) await film.setup(E, plan);
+  const paint = t => { const at = Math.floor(t * film.drawings + 1e-6) / film.drawings; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, c.width, c.height); g.save(); film.draw(g, at, E); g.restore(); };
+  window.filmShot = (t, scale = 1) => { paint(t); if (scale === 1) return c.toDataURL('image/png'); const s = document.createElement('canvas'); s.width = c.width * scale; s.height = c.height * scale; const x = s.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(c, 0, 0, s.width, s.height); return s.toDataURL('image/png'); };
+  window.filmDiffers = async (png, t, scale) => { // how many pixels clearly differ from a picture drawn earlier
+    const px = async src => { const im = await createImageBitmap(await (await fetch(src)).blob()), x = document.createElement('canvas'); x.width = im.width; x.height = im.height; const k = x.getContext('2d'); k.drawImage(im, 0, 0); return k.getImageData(0, 0, x.width, x.height).data; };
+    const a = await px('data:image/png;base64,' + png), b = await px(filmShot(t, scale)); let n = 0; for (let i = 0; i < a.length; i += 4) if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > 60) n++; return n;
+  };
+  if (location.search.includes('render')) { document.getElementById('bar').remove(); return true; }
+  const seek = document.getElementById('seek'), time = document.getElementById('time'), play = document.getElementById('play'); seek.max = film.duration; let on = 0, from = 0;
+  const show = t => { paint(Math.min(t, film.duration - .01)); time.value = t.toFixed(2); };
+  const tick = now => { if (!on) return; const t = from + (now - on) / 1000; if (t >= film.duration) { on = 0; play.textContent = 'Play'; from = 0; return; } seek.value = t; show(t); requestAnimationFrame(tick); };
+  document.getElementById('bar').onsubmit = e => { e.preventDefault(); if (on) { on = 0; from = +seek.value; play.textContent = 'Play'; } else { from = +seek.value >= film.duration - .05 ? 0 : +seek.value; on = performance.now(); play.textContent = 'Stop'; requestAnimationFrame(tick); } };
+  seek.oninput = () => { on = 0; play.textContent = 'Play'; show(+seek.value); }; show(0); return true;
+})();
+window.filmReady.catch(e => { window.filmError = String(e.stack || e); console.error(e); });
+</script>
+</html>
